@@ -30,6 +30,7 @@ export class TaskService {
     id: string,
     params: ITaskUpdateParams,
   ): Promise<ITask> {
-    return await this.taskModel.updateOne({ _id: id }, params);
+    await this.taskModel.updateOne({ _id: id }, params);
+    return this.taskModel.findById(id).exec();
   }
 }
